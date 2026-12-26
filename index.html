@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xmandel — X11R6 Mandelbrot &amp; Julia Sets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Classic X11 root desktop -->
+  <div id="x11-desktop">
+
+    <!-- Relaunch prompt shown only after clicking "quit" -->
+    <div id="relaunch-box" class="hidden">
+      <div class="twm-frame relaunch-frame">
+        <div class="twm-titlebar">
+          <span class="twm-title">xterm</span>
+          <div class="twm-stripes"></div>
+        </div>
+        <div class="xterm-body">
+          <div>$ xmandel</div>
+          <div class="xterm-dim">[xmandel exited with status 0]</div>
+          <div>$ <button id="relaunch-btn" class="xaw-command" type="button">xmandel &amp;</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main xmandel window (Xmandelf / Xaw Paned) -->
+    <div id="xmandel-window" class="twm-window" style="left: 28px; top: 24px;">
+      <div class="twm-titlebar" data-drag-target="xmandel-window">
+        <span class="twm-title">xmandel</span>
+        <div class="twm-stripes"></div>
+      </div>
+
+      <div class="xaw-pane">
+        <!-- Top pane: box (hostlabel + command buttons) -->
+        <div class="xaw-box" id="box">
+          <span class="xaw-label" id="hostlabel">xmandel</span>
+          <button class="xaw-command" id="btn-mandel" type="button">mandel</button>
+          <button class="xaw-command" id="btn-mandelzoom" type="button">mandelzoom</button>
+          <button class="xaw-command" id="btn-unzoom" type="button">unzoom</button>
+          <button class="xaw-command" id="btn-redo" type="button">redo</button>
+          <button class="xaw-command" id="btn-julia" type="button">julia</button>
+          <button class="xaw-command" id="btn-clear" type="button">clear</button>
+          <button class="xaw-command" id="btn-quit" type="button">quit</button>
+        </div>
+
+        <!-- Second pane: ibox (iteration count + buttons) -->
+        <div class="xaw-box" id="ibox">
+          <span class="xaw-label" id="detaillabel">256 iterations</span>
+          <button class="xaw-command" id="btn-detail" type="button">increase iterations</button>
+          <button class="xaw-command" id="btn-reset" type="button">reset iterations</button>
+        </div>
+
+        <!-- Third pane: drawform (512x512 black canvas with crosshair cursor) -->
+        <div class="xaw-drawform-wrap" id="drawform-wrap">
+          <canvas id="drawform" width="512" height="512"></canvas>
+          <canvas id="rubberband" width="512" height="512"></canvas>
+        </div>
+
+        <!-- Bottom pane: bbox (xlabel, ylabel) -->
+        <div class="xaw-box xaw-bbox" id="bbox">
+          <div class="xaw-label xaw-coord-label" id="xlabel">&nbsp;</div>
+          <div class="xaw-label xaw-coord-label" id="ylabel">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separate Julia set window (created on first "julia" selection, 256x256) -->
+    <div id="julia-window" class="twm-window hidden" style="left: 572px; top: 24px;">
+      <div class="twm-titlebar" data-drag-target="julia-window">
+        <span class="twm-title" id="julia-title">0.000000 + 0.000000i</span>
+        <div class="twm-stripes"></div>
+        <button class="twm-close" id="julia-close" type="button" title="Close Julia window">×</button>
+      </div>
+      <div class="julia-body" id="julia-body">
+        <canvas id="julia-canvas" width="256" height="256"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="xmandel.js"></script>
+</body>
+</html>
